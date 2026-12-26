@@ -1,0 +1,15 @@
+{
+  "name": "SYSTEM - LEVEL UP",
+  "short_name": "LEVEL UP",
+  "start_url": "/LevelUp/",
+  "display": "standalone",
+  "background_color": "#02050a",
+  "theme_color": "#00e5ff",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

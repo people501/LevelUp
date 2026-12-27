@@ -66,8 +66,8 @@ function progress(t,r){return t.reduce((a,x,i)=>a+((x[2]===1?(r.checks?.[i]?1:0)
 function rows(t,isPen){
   let r=isPen?s.penaltyProgress:getRec();
   return t.map((x,i)=>{
-    let v=x[2]===1?(r.checks?.[i]?1:0):Math.min(x[2],r.vals?.[i]||0);
-    let completed=x[2]===1?!!r.checks?.[i]:v>=x[2];
+    let v=x[2]===999?(r.checks?.[i]?1:0):Math.min(x[2],r.vals?.[i]||0);
+    let completed=x[2]===999?!!r.checks?.[i]:v>=x[2];
     return `<div class="questrow"><div class="qname">${x[0]}<span class="qhint">${x[1]||'OBJECTIVE'}</span></div><div class="counter">${x[2]===1?`<button class="step" data-check="${i}">${v?'取消':'完了'}</button>`:`<button class="step" data-delta="${i}" data-step="-${x[4]}">−</button><span class="count">${v}/${x[2]}${x[3]}</span><button class="step" data-delta="${i}" data-step="${x[4]}">＋</button>`}</div><input class="check" type="checkbox" ${completed?'checked':''} disabled aria-label="complete"></div>`
   }).join('')
 }
